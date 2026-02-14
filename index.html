@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест: Графічне оформлення креслень</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f4f4f9; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        h1 { color: #2c3e50; text-align: center; }
+        .question { font-weight: bold; font-size: 1.1em; margin-bottom: 15px; }
+        .options { display: grid; gap: 10px; }
+        button { padding: 10px; border: 1px solid #ddd; border-radius: 5px; background: #fff; cursor: pointer; transition: 0.3s; text-align: left; }
+        button:hover { background: #e0e0e0; }
+        .correct { background: #d4edda !important; border-color: #c3e6cb !important; }
+        .wrong { background: #f8d7da !important; border-color: #f5c6cb !important; }
+        .hint { margin-top: 10px; padding: 10px; border-radius: 5px; display: none; font-size: 0.9em; }
+        .hint.visible { display: block; }
+        .hint.success { background: #d1ecf1; color: #0c5460; border-left: 5px solid #bee5eb; }
+        .hint.error { background: #fff3cd; color: #856404; border-left: 5px solid #ffeeba; }
+        #result { text-align: center; font-size: 1.5em; font-weight: bold; color: #2c3e50; }
+    </style>
+</head>
+<body>
+
+    <h1>Перевір свої знання: Оформлення креслень</h1>
+    <div id="quiz-container"></div>
+    <div id="result"></div>
+
+    <script>
+        const questions = [
+            {
+                q: "Які розміри має базовий формат А4?",
+                options: ["297 x 420 мм", "210 x 297 мм", "148 x 210 мм"],
+                correct: 1,
+                hint: "Це стандартний аркуш паперу, який ми використовуємо щодня."
+            },
+            {
+                q: "Скільки аркушів формату А4 міститься в одному аркуші А3?",
+                options: ["2 аркуші", "4 аркуші", "8 аркушів"],
+                correct: 0,
+                hint: "Формат А3 удвічі більший за А4 за площею."
+            },
+            {
+                q: "Яку відстань від лівого краю залишають для підшивки?",
+                options: ["5 мм", "10 мм", "20 мм"],
+                correct: 2,
+                hint: "Зліва завжди залишають більше місця для папки-швидкозшивача."
+            },
+            {
+                q: "Яку відстань відступають від верхнього, нижнього та правого країв?",
+                options: ["20 мм", "10 мм", "5 мм"],
+                correct: 2,
+                hint: "Для цих трьох сторін стандарт передбачає мінімальний відступ."
+            },
+            {
+                q: "Якою лінією виконується рамка креслення?",
+                options: ["Суцільною тонкою", "Суцільною товстою основною", "Штриховою"],
+                correct: 1,
+                hint: "Контури аркуша та рамка мають бути найпомітнішими лініями."
+            },
+            {
+                q: "Де на аркуші розміщується основний напис (штамп)?",
+                options: ["У лівому нижньому куті", "У правому верхньому куті", "У правому нижньому куті"],
+                correct: 2,
+                hint: "Це стандартне місце для зручного пошуку креслення в архівах."
+            },
+            {
+                q: "Як розташовується формат А4 відносно основного напису?",
+                options: ["Тільки вертикально", "Тільки горизонтально", "Довільно"],
+                correct: 0,
+                hint: "На відміну від інших форматів, А4 має суворе правило орієнтації."
+            },
+            {
+                q: "Яку висоту має стандартний штамп для навчання?",
+                options: ["40 мм", "55 мм", "65 мм"],
+                correct: 1,
+                hint: "Стандартна висота рамки основного напису за формою №1."
+            },
+            {
+                q: "Що означає позначення 'М 1:2'?",
+                options: ["Збільшення у два рази", "Зменшення у два рази", "Натуральна величина"],
+                correct: 1,
+                hint: "Якщо друга цифра більша за першу — це зменшення."
+            },
+            {
+                q: "Які розміри має формат А3?",
+                options: ["297 x 420 мм", "420 x 594 мм", "210 x 297 мм"],
+                correct: 0,
+                hint: "Це два формати А4, складені разом."
+            },
+            {
+                q: "Чи можна креслити рамку 'від руки' у чистових роботах?",
+                options: ["Так", "Ні", "Тільки олівцем HB"],
+                correct: 1,
+                hint: "Інженерна графіка вимагає точності та використання інструментів."
+            },
+            {
+                q: "У яких одиницях вказують розміри форматів у стандартах?",
+                options: ["Сантиметри", "Метри", "Міліметри"],
+                correct: 2,
+                hint: "Міліметр — основна одиниця вимірювання в машинобудуванні."
+            }
+        ];
+
+        let score = 0;
+        const container = document.getElementById('quiz-container');
+
+        questions.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            
+            const qText = document.createElement('div');
+            qText.className = 'question';
+            qText.innerText = `${index + 1}. ${item.q}`;
+            card.appendChild(qText);
+
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'options';
+
+            item.options.forEach((opt, optIndex) => {
+                const btn = document.createElement('button');
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(index, optIndex, btn, card);
+                optionsDiv.appendChild(btn);
+            });
+
+            card.appendChild(optionsDiv);
+            
+            const hintDiv = document.createElement('div');
+            hintDiv.id = `hint-${index}`;
+            hintDiv.className = 'hint';
+            card.appendChild(hintDiv);
+
+            container.appendChild(card);
+        });
+
+        function checkAnswer(qIdx, optIdx, btn, card) {
+            const buttons = card.querySelectorAll('button');
+            const hintDiv = card.querySelector('.hint');
+            
+            buttons.forEach(b => b.disabled = true);
+
+            if (optIdx === questions[qIdx].correct) {
+                btn.classList.add('correct');
+                hintDiv.innerText = "Вірно! " + questions[qIdx].hint;
+                hintDiv.classList.add('visible', 'success');
+                score++;
+            } else {
+                btn.classList.add('wrong');
+                buttons[questions[qIdx].correct].classList.add('correct');
+                hintDiv.innerText = "Підказка: " + questions[qIdx].hint;
+                hintDiv.classList.add('visible', 'error');
+            }
+
+            if (document.querySelectorAll('button:disabled').length === questions.length * 3) {
+                document.getElementById('result').innerText = `Твій результат: ${score} з ${questions.length}`;
+            }
+        }
+    </script>
+</body>
+</html>
